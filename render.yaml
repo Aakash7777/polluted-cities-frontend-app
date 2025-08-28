@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: polluted-cities-frontend
+    env: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./build
+    envVars:
+      - key: REACT_APP_API_URL
+        value: https://polluted-cities-app.onrender.com
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - polluted-cities-frontend/**

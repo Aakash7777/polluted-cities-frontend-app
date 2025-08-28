@@ -1,264 +1,169 @@
 # Polluted Cities Frontend
 
-A modern React TypeScript application for displaying and managing polluted cities data. Built with React, TypeScript, Tailwind CSS, and Recharts for data visualization.
+A React-based frontend application for the Polluted Cities Dashboard, providing an interactive interface to view air quality data for cities around the world.
 
 ## Features
 
-### 🏙️ Cities List Page
-- **Interactive Table**: Display cities with pollution levels, country information, and Wikipedia descriptions
-- **Search & Filter**: Real-time search functionality for city names
-- **Country Filtering**: Filter cities by country (Poland, Germany, Spain, France)
-- **Pagination**: Navigate through large datasets with server-side pagination
-- **Map Integration**: Placeholder for map components (ready for Google Maps/Mapbox integration)
-- **Responsive Design**: Works seamlessly on desktop, tablet, and mobile devices
-
-### 📊 City Details Page
-- **Pollution History**: Interactive charts showing 7-day pollution trends using Recharts
-- **Current Pollution Data**: Real-time AQI values with color-coded health indicators
-- **Wikipedia Integration**: Rich city descriptions from Wikipedia API
-- **Invalid City Reporting**: Mark cities as invalid with reason tracking
-- **Health Impact Information**: Detailed explanations of pollution levels and health effects
-- **Map Placeholder**: Ready for map integration to show city location
-
-### 🎨 Modern UI/UX
-- **Beautiful Design**: Clean, modern interface with Tailwind CSS
-- **Color-Coded Pollution Levels**: Visual indicators for different AQI ranges
-- **Loading States**: Smooth loading animations and error handling
-- **Responsive Layout**: Mobile-first design approach
-- **Accessibility**: Proper ARIA labels and keyboard navigation
+- **Interactive Map**: View cities on a map with pollution markers
+- **City List**: Browse cities with pagination and search functionality
+- **City Details**: Detailed view with pollution history graphs
+- **Invalid Cities Management**: View and manage blocked cities
+- **Real-time Data**: Live air quality data from OpenAQ API
+- **Responsive Design**: Works on desktop and mobile devices
 
 ## Technology Stack
 
-- **React 19.1.1** - Modern React with hooks and functional components
-- **TypeScript 4.9.5** - Type-safe development
-- **Tailwind CSS 3.3.6** - Utility-first CSS framework
-- **React Router DOM 6.20.1** - Client-side routing
-- **Axios 1.6.2** - HTTP client for API communication
-- **Recharts 2.8.0** - Beautiful charts and data visualization
-- **Lucide React 0.294.0** - Modern icon library
+- **React 18** with TypeScript
+- **React Router** for navigation
+- **Axios** for API communication
+- **Leaflet** for interactive maps
+- **Recharts** for data visualization
+- **Tailwind CSS** for styling
+- **Lucide React** for icons
 
-## Prerequisites
+## API Integration
 
-- Node.js >= 18.0.0
-- npm >= 8.0.0
-- Backend server running (see backend README for setup)
+The frontend connects to the backend API at `https://polluted-cities-app.onrender.com` for:
+- City data retrieval
+- Country information
+- Pollution history
+- Invalid cities management
 
-## Installation
+## Development
 
-1. **Clone the repository**
+### Prerequisites
+
+- Node.js 18+ 
+- npm or yarn
+
+### Installation
+
+```bash
+# Install dependencies
+npm install
+
+# Start development server
+npm start
+
+# Build for production
+npm run build
+
+# Run tests
+npm test
+```
+
+### Environment Variables
+
+Create a `.env` file in the root directory:
+
+```env
+REACT_APP_API_URL=https://polluted-cities-app.onrender.com
+```
+
+## Deployment
+
+### Render Deployment
+
+This application is configured for deployment on Render:
+
+1. **Static Site**: Deployed as a static site service
+2. **Build Command**: `npm install && npm run build`
+3. **Publish Directory**: `./build`
+4. **Environment Variables**: Configured via `render.yaml`
+
+### Manual Deployment
+
+1. Build the application:
    ```bash
-   git clone <repository-url>
-   cd polluted-cities-frontend
+   npm run build
    ```
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Configure environment variables**
-   Create a `.env` file in the root directory:
-   ```env
-   REACT_APP_API_URL=http://localhost:3000
-   ```
-
-4. **Start the development server**
-   ```bash
-   npm start
-   ```
-
-5. **Open your browser**
-   Navigate to `http://localhost:3000` to view the application
-
-## Available Scripts
-
-- `npm start` - Start development server
-- `npm run build` - Build for production
-- `npm test` - Run tests
-- `npm run eject` - Eject from Create React App (one-way operation)
+2. Deploy the `build` folder to your static hosting service
 
 ## Project Structure
 
 ```
 src/
 ├── components/          # React components
-│   ├── CitiesList.tsx   # Main cities list page
-│   └── CityDetails.tsx  # Individual city details page
+│   ├── CitiesList.tsx   # Main cities list and map
+│   ├── CityDetails.tsx  # City detail view
+│   ├── CityMap.tsx      # Interactive map component
+│   └── InvalidCities.tsx # Invalid cities management
 ├── services/            # API services
 │   └── api.ts          # API client and types
-├── App.tsx             # Main application component
-├── index.tsx           # Application entry point
-└── index.css           # Global styles and Tailwind imports
+├── utils/              # Utility functions
+│   ├── aqiCalculator.ts # AQI calculation logic
+│   └── coordinates.ts   # Geocoding utilities
+└── App.tsx             # Main application component
 ```
 
-## API Integration
+## API Endpoints
 
-The frontend communicates with the backend through the following endpoints:
+The frontend consumes the following backend endpoints:
 
-- `GET /api/cities` - Fetch cities with pagination and filtering
-- `GET /api/cities/history/:cityName` - Get pollution history for a city
+- `GET /api/cities` - Get cities with pagination and filtering
+- `GET /api/countries` - Get available countries
+- `GET /api/cities/history/:cityName` - Get city pollution history
+- `GET /api/cities/invalid` - Get invalid/blocked cities
 - `POST /api/cities/:cityName/invalidate` - Mark city as invalid
-- `GET /api/cities/invalid` - Get list of invalid cities
-- `GET /api/stats` - Get application statistics
 
-## Features in Detail
+## Features
 
-### Pollution Level Indicators
+### Cities List
+- Split layout with list and map view
+- Pagination (10 items per page)
+- Country filtering
+- Search functionality
+- AQI calculation and display
 
-The application uses color-coded indicators for different AQI levels:
+### Interactive Map
+- City markers with pollution data
+- Popup information
+- Country-based centering
+- Coordinate caching for performance
 
-- 🟢 **Good (0-50)**: Green - Air quality is satisfactory
-- 🟡 **Moderate (51-100)**: Yellow - Air quality is acceptable
-- 🟠 **Unhealthy for Sensitive Groups (101-150)**: Orange - Some health effects
-- 🔴 **Unhealthy (151-200)**: Red - Health effects for everyone
-- 🟣 **Very Unhealthy (201-300)**: Purple - Health alert
-- ⚫ **Hazardous (301+)**: Black - Emergency conditions
+### City Details
+- Pollution history graphs
+- Sensor data visualization
+- "Mark as Invalid" functionality
+- Loading states
 
-### Search and Filtering
+### Invalid Cities
+- Read-only view of blocked cities
+- Country-based filtering
+- Tab-based navigation
 
-- **Real-time Search**: Type to instantly filter cities by name
-- **Country Filtering**: Select from supported countries (PL, DE, ES, FR)
-- **Debounced Search**: Optimized performance with search debouncing
-- **Pagination**: Navigate through results with server-side pagination
+## Performance Optimizations
 
-### Data Visualization
+- **Coordinate Caching**: Prevents duplicate geocoding requests
+- **Request Deduplication**: Avoids duplicate API calls
+- **Lazy Loading**: Components load on demand
+- **Caching**: Browser caching for static assets
 
-- **Line Charts**: Interactive pollution history charts
-- **Responsive Design**: Charts adapt to different screen sizes
-- **Tooltips**: Hover for detailed information
-- **Color Coding**: Consistent with pollution level indicators
+## Browser Support
 
-### Invalid City Management
-
-- **Report System**: Mark cities as invalid with reasons
-- **Threshold Tracking**: Cities blocked after 3 reports
-- **Modal Interface**: Clean modal for reporting invalid cities
-- **Automatic Redirect**: Redirect to cities list when city is blocked
-
-## Customization
-
-### Adding New Countries
-
-To add support for new countries:
-
-1. Update the `countries` array in `CitiesList.tsx`
-2. Ensure the backend supports the new country code
-3. Update any country-specific styling or logic
-
-### Map Integration
-
-The application includes placeholders for map integration. To add maps:
-
-1. Choose a map provider (Google Maps, Mapbox, etc.)
-2. Replace the map placeholder components
-3. Add map provider API keys to environment variables
-4. Implement map markers and interactions
-
-### Styling Customization
-
-The application uses Tailwind CSS for styling. To customize:
-
-1. Modify `tailwind.config.js` for theme changes
-2. Update `src/index.css` for custom component styles
-3. Use Tailwind utility classes for component-specific styling
-
-## Development
-
-### Code Style
-
-- **TypeScript**: Strict type checking enabled
-- **ESLint**: Code linting with React and TypeScript rules
-- **Prettier**: Code formatting (if configured)
-- **Functional Components**: Use React hooks and functional components
-- **Custom Hooks**: Extract reusable logic into custom hooks
-
-### Testing
-
-```bash
-# Run tests
-npm test
-
-# Run tests in watch mode
-npm test -- --watch
-
-# Run tests with coverage
-npm test -- --coverage
-```
-
-### Building for Production
-
-```bash
-# Create production build
-npm run build
-
-# The build folder contains optimized files ready for deployment
-```
-
-## Deployment
-
-### Static Hosting
-
-The application can be deployed to any static hosting service:
-
-1. **Netlify**: Connect repository and set build command to `npm run build`
-2. **Vercel**: Connect repository and deploy automatically
-3. **GitHub Pages**: Use `gh-pages` package for deployment
-4. **AWS S3**: Upload build folder to S3 bucket
-
-### Environment Variables
-
-For production deployment, set the following environment variables:
-
-```env
-REACT_APP_API_URL=https://your-backend-api.com
-```
-
-## Troubleshooting
-
-### Common Issues
-
-1. **API Connection Errors**
-   - Ensure backend server is running
-   - Check `REACT_APP_API_URL` environment variable
-   - Verify CORS configuration on backend
-
-2. **Build Errors**
-   - Clear `node_modules` and reinstall dependencies
-   - Check TypeScript compilation errors
-   - Verify all required dependencies are installed
-
-3. **Styling Issues**
-   - Ensure Tailwind CSS is properly configured
-   - Check for CSS conflicts
-   - Verify PostCSS configuration
-
-### Performance Optimization
-
-- **Code Splitting**: React Router provides automatic code splitting
-- **Lazy Loading**: Components are loaded on demand
-- **Caching**: API responses are cached where appropriate
-- **Optimized Builds**: Production builds are minified and optimized
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
 
 ## Contributing
 
 1. Fork the repository
 2. Create a feature branch
 3. Make your changes
-4. Add tests for new functionality
-5. Ensure all tests pass
-6. Submit a pull request
+4. Test thoroughly
+5. Submit a pull request
 
 ## License
 
 MIT License - see LICENSE file for details
 
-## Support
+## Author
 
-For issues and questions:
-1. Check the troubleshooting section
-2. Review the backend API documentation
-3. Open an issue in the repository
+Aakash Sinha
 
 ---
 
-**Built with React, TypeScript, and modern web technologies for a seamless user experience.**
+**Deployed at**: [https://polluted-cities-frontend.onrender.com](https://polluted-cities-frontend.onrender.com)
+**Backend API**: [https://polluted-cities-app.onrender.com](https://polluted-cities-app.onrender.com)
