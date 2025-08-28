@@ -8,9 +8,8 @@ const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement
 );
 root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
+  // Removed StrictMode to avoid double-invoking effects (which triggers duplicate API calls in dev)
+  <App />
 );
 
 // If you want to start measuring performance in your app, pass a function
